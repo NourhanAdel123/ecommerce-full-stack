@@ -1,0 +1,40 @@
+version: "3.8"
+
+services:
+  ecommerce:
+    build:
+      context: ./ecommerce
+      dockerfile: Dockerfile
+    container_name: backend
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - SALT_ROUNDS=12
+      - SECRET_KEY=SECRET_KEY
+      - ADMIN_TOKEN_KEY=admintoken
+      - COUDL_NAME=dlgultidr
+      - CLOUD_API_KEY=714286845731819
+      - CLOUD_API_SECRET=cDsQhqcpj1urXe2g23gxRhservo
+      - DB_URI=mongodb://root:password@mongodb:27017/ecommerce
+    depends_on:
+      - mongodb
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: frontend
+    ports:
+      - "80:3000"
+    depends_on:
+      - ecommerce
+
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=root
+      - MONGO_INITDB_ROOT_PASSWORD=password
+    ports:
+      - "27017:27017"
